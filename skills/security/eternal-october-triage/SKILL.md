@@ -2,7 +2,7 @@
 name: eternal-october-triage
 description: Triage Black October / Eternal October vulnerabilities against the user's actual systems, in priority order, with a fix plan. Use when asked to scan for vulnerabilities, check for zero-days, or check Black October or Eternal October.
 version: 1.0.1
-author: Bryan Green
+author: Greenman2k
 license: MIT
 platforms: [macos, linux]
 last-reviewed: 2026-11-27
