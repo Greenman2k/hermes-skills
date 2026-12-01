@@ -1,6 +1,6 @@
 # hermes-skills
 
-Hermes Agent skills by Bryan Green, shared with the Hermes
+Hermes Agent skills by Greenman2k, shared with the Hermes
 Capabilities community. Each skill lives under `skills/<category>/<name>/`.
 
 ## Skills
