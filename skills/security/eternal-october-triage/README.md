@@ -22,7 +22,7 @@ ranks below a lower score that is installed and exploited.
   and what the user needs to run locally
 
 The CVE list in `SKILL.md` was refreshed against CISA KEV on
-November 27, 2026 (public v1.0.1). Check CISA KEV for new items
+December 1, 2026 (public v1.0.2). Check CISA KEV for new items
 before relying on it — it is not a live feed.
 
 ## Install

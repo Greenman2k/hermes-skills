@@ -1,11 +1,11 @@
 ---
 name: eternal-october-triage
 description: Triage Black October / Eternal October vulnerabilities against the user's actual systems, in priority order, with a fix plan. Use when asked to scan for vulnerabilities, check for zero-days, or check Black October or Eternal October.
-version: 1.0.1
+version: 1.0.2
 author: Greenman2k
 license: MIT
 platforms: [macos, linux]
-last-reviewed: 2026-11-27
+last-reviewed: 2026-12-01
 metadata:
   hermes:
     tags: [security, vulnerability-triage, black-october, eternal-october, cisa-kev]
@@ -97,11 +97,19 @@ Check Node, LiteLLM, OpenSSH, and Java:
 
 ```
 node --version
+/opt/homebrew/bin/node --version
+ls -d $HOME/.hermes/tools/node-*/
 python3 -c "import litellm; print(litellm.__version__)"
 pip list | grep -i litellm
 ssh -V
 java -version
 ```
+
+If more than one Node install exists — for example a package-manager node
+plus an agent tool-store node under `~/.hermes/tools/node-*/` — check
+each one by explicit path. A bare `node --version` only reports whichever
+install sorts first on PATH, and the two can differ in version, so the PATH
+winner check can hide a vulnerable second install.
 
 Check for Docker, PHP, GitLab, Plex, and Ollama presence, even if
 the user did not report them. Read-only only:
@@ -158,8 +166,10 @@ escalation in the wild. Check: LiteLLM proxy version, and whether
 the guardrail test endpoint is exposed.
 Node.js Brotli, CVE-2026-111497, out-of-bounds write, RCE. Fix:
 Node 22.23.4, 24.22.1, or 26.12.1, and Brotli 1.0.10, 1.1.1, or
-1.2.1. CISA KEV Oct 27, due Nov 10. Check: local Node version,
-browsers, and any vendor-managed Node backend.
+1.2.1. CISA KEV Oct 27, due Nov 10. Check: every local Node install by
+explicit path (the PATH winner alone can hide a second, older install),
+browsers, and any vendor-managed Node backend. Each install must be at or
+above the fixed version for its major line.
 GitLab CVE-2026-110264, CVSS 10.0, unauthenticated RCE on
 self-managed instances from 7.0. Fix: 19.5.1, 19.4.3, 19.3.6, and
 backports. Sibling CVE-2026-97229 is KEV Oct 29. Check: self-managed
